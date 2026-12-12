@@ -4,11 +4,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: esphome/build-action@v1
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          yaml_file: m5.yaml
-      - uses: actions/upload-artifact@v4
+          python-version: '3.12'
+      - run: pip install esphome
+      - run: esphome compile m5.yaml
+      - uses: actions/upload-artifact@v5
         with:
           name: firmware
-          path: .esphome/build/*/pioenvs/*/firmware.factory.bin
+          path: .esphome/build/**/build/*.factory.bin
