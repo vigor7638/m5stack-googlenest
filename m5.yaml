@@ -15,12 +15,12 @@ wifi:
   password: "19761982"
 
 voice_assistant:
-  speaker: !remove
+  media_player: !remove
   on_tts_start:
     - homeassistant.action:
-        action: media_player.play_media
+        action: tts.speak
         data:
-          entity_id: media_player.google_nest_hub
-          media_content_id: !lambda 'return x;'
-          media_content_type: music
-          announce: "true"
+          entity_id: tts.google_translate_en_com
+          media_player_entity_id: media_player.google_nest_hub
+          message: !lambda 'return x;'
+          language: hr
