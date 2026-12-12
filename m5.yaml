@@ -1,0 +1,26 @@
+substitutions:
+  name: atom-voices3r-e2c3b8
+  friendly_name: M5Stack Atom VoiceS3R Voice Assistant e2c3b8
+
+packages:
+  m5stack.atom-voices3r-voice-assistant: "github://m5stack/esphome-yaml/common/atom-voices3r-satellite-base.yaml@main"
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+
+wifi:
+  ssid: "VRANJES"
+  password: "19761982"
+
+voice_assistant:
+  speaker: !remove
+  on_tts_start:
+    - homeassistant.action:
+        action: media_player.play_media
+        data:
+          entity_id: media_player.google_nest_hub
+          media_content_id: !lambda 'return x;'
+          media_content_type: music
+          announce: "true"
